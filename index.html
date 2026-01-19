@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- <link rel="stylesheet" href="style.css"> -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            animation: fadeIn 1s ease-in-out;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* =============TOP BAR============= */
+        
+        .top-bar {
+            background: #0356A5;
+            color: white;
+            padding: 8px 40px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+        }
+        
+        .top-bar .right i {
+            margin-left: 15px;
+            cursor: pointer;
+        }
+        /* HEADER */
+        
+        .main-header {
+            background: #073B70;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: linear-gradient(90deg, #073B70, #0a4a85);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+        }
+        /* LOGO + TEXT */
+        
+        .logo-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-title img {
+            height: 70px;
+            border-radius: 50%;
+        }
+        
+        .dept-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #FFD700;
+        }
+        
+        .dept-title span {
+            color: #fff;
+            font-weight: 800;
+        }
+        /* NAV MENU */
+        
+        .navbar ul li a {
+            position: relative;
+        }
+        
+        .navbar ul li a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -6px;
+            width: 0%;
+            height: 3px;
+            background: #FFD700;
+            transition: width 0.3s ease;
+        }
+        
+        .navbar ul li a:hover::after {
+            width: 100%;
+        }
+        
+        .navbar ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .navbar ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-family: Arial, Helvetica, sans-serif;
+            transition: 0.3s;
+        }
+        
+        .navbar ul li a:hover {
+            color: #FFD700;
+        }
+        
+        #more {
+            text-decoration: none;
+            ;
+        }
+        
+        #more:hover {
+            color: #19af13;
+            text-decoration: underline;
+        }
+        
+        .search-area {
+            position: relative;
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 25px;
+        }
+        
+        .search-area input {
+            width: 160px;
+            padding-right: 30px;
+            /* space for icon */
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 12px;
+            color: #073B70;
+            font-size: 16px;
+            pointer-events: none;
+        }
+        /* SEARCH BOX */
+        
+        .search-area {
+            display: flex;
+            align-items: center;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 25px;
+        }
+        
+        .search-area input {
+            border: none;
+            outline: none;
+            padding: 5px 10px;
+        }
+        
+        .navbar {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-left: auto;
+            /* search goes to right */
+        }
+        /* MENU BUTTON (MOBILE) */
+        
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 26px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        #g,
+        .dept-block img {
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        
+        #g:hover,
+        .dept-block img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        /* RESPONSIVE */
+        
+        @media (max-width: 900px) {
+            .dept-title {
+                font-size: 16px;
+            }
+            .navbar {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: #073B70;
+                padding: 20px;
+                margin-top: 10px;
+            }
+            .navbar.active {
+                display: flex;
+            }
+            .navbar ul {
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+            .navbar ul li a {
+                padding: 10px 0;
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid #0a4a85;
+                font-size: 18px;
+            }
+            .search-area {
+                margin: 10px auto;
+                width: 80%;
+            }
+            .menu-btn {
+                display: block;
+            }
+        }
+        /* ambo university */
+        
+        .main,
+        .hac,
+        .woliso,
+        .guder,
+        .department,
+        .dept-block,
+        section {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .main:hover,
+        .hac:hover,
+        .woliso:hover,
+        .guder:hover,
+        .department:hover,
+        .dept-block:hover,
+        section:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        section {
+            animation: slideUp 0.8s ease forwards;
+            max-width: 100%;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .menu-btn {
+            transition: transform 0.2s ease;
+        }
+        
+        .menu-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        #ph {
+            border: 4px solid #003973;
+            animation: pulse 3s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 57, 115, 0.5);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(0, 57, 115, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 57, 115, 0);
+            }
+        }
+        
+        .container {
+            background-color: white;
+            background-size: cover;
+            margin: 0px;
+        }
+        
+        h1 {
+            text-align: center;
+            font-weight: bold;
+            font-family: Arial;
+        }
+        
+        .ambo {
+            padding-top: 0px;
+            /* max-width: 95%; */
+            margin-left: 10px;
+        }
+        
+        .first {
+            display: flex;
+            padding: 40px;
+            /* margin-left: 30px;
+        margin-right: 10px; */
+        }
+        
+        #g {
+            width: 450px;
+            border-radius: 10px;
+            height: 300px;
+        }
+        
+        .main {
+            max-width: 50%;
+        }
+        
+        .hac {
+            max-width: 50%;
+            margin-left: 20px;
+        }
+        
+        .second {
+            display: flex;
+            padding: 20px;
+            margin-left: 30px;
+            margin-right: 10px;
+        }
+        
+        .woliso {
+            max-width: 50%;
+        }
+        
+        .guder {
+            max-width: 50%;
+            margin-left: 20px;
+        }
+        /* about department */
+        
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: auto;
+            padding: 25px 0;
+        }
+        
+        .department {
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .department h2 {
+            text-align: center;
+            color: #003973;
+        }
+        
+        .dept-block {
+            display: flex;
+            gap: 20px;
+            background: #fff;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            align-items: center;
+        }
+        
+        .dept-block img {
+            width: 240px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .dept-block h3 {
+            color: #003973;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        /* Table */
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+        }
+        
+        th {
+            background-color: #003973;
+            color: white;
+        }
+        
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+        }
+        
+        @media (max-width: 768px) {
+            .dept-block {
+                flex-direction: column;
+                text-align: center;
+            }
+            .dept-block img {
+                width: 100%;
+                height: auto;
+            }
+        }
+        /* about me */
+        
+        .secondC {
+            display: flex;
+            margin: 10px;
+            padding-left: 40px;
+        }
+        
+        .imag {
+            margin-right: 10px;
+            padding-top: 420px;
+            padding-bottom: 20px;
+            transform: translateY(-5px);
+        }
+        
+        #ph {
+            height: 250px;
+            width: 250px;
+            border-radius: 100px;
+            padding-left: 10px;
+            object-fit: cover;
+        }
+        
+        .imag img:hover {
+            transition: 0.3s ease;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        section {
+            background: white;
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        #par {
+            text-align: justify;
+            text-align: center;
+            text-align: left;
+        }
+        
+        h2,
+        h3 {
+            text-align: center;
+        }
+        
+        h2 {
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        h3 {
+            color: green;
+            font-weight: bold;
+            font-family: 'Times New Roman', Times, serif;
+        }
+        
+        footer {
+            background: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 25px 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="main-header">
+
+        <button class="menu-btn" onclick="toggleMenu()">
+        <i class="fa fa-bars"></i>
+    </button>
+
+        <div class="logo-title">
+            <img src="../images/logo" alt="Logo">
+            <div class="dept-title">
+                Department of <br><span>Computer Science</span>
+            </div>
+        </div>
+
+        <nav class="navbar" id="mobileMenu">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#About dept">Department</a></li>
+                <li><a href="#About">About me</a></li>
+                <li><a href="#university">University</a></li>
+                <li><a href="Login.html">Login</a></li>
+            </ul>
+
+            <div class="search-area">
+                <input type="search" placeholder="Search here...">
+                <i class="fa fa-search search-icon"></i>
+            </div>
+
+        </nav>
+
+    </header>
+
+    <div class="container">
+        <div class="ambo">
+            <h1 id="university">Ambo University</h1>
+            <p>
+                Ambo University, one of Ethiopia's oldest higher education institutions, began as a basic school in 1947 (1939 EC) focusing on agriculture, evolving from French-built facilities after earlier disruptions by the Italian invasion. It gained official university
+                status in 2011 via government proclamation (Council of Ministers Regulation No. 212/2011). Today, it's a significant public university with multiple campuses (Main, Hacalu Hundessa, Mamo Mezemer, Waliso) offering diverse undergraduate,
+                graduate, and PhD programs in fields like agriculture, health sciences, social sciences, and technology, known for research and community service. Early Beginnings (1930s-1940s) 1931 (1924 EC): Basic education started in Ambo, with subjects
+                like Amharic, Math, and French, taught by Ethiopian and French teachers. 1935-1940 (1928-1933 EC): The Italian invasion temporarily closed the school, with buildings used as offices and a prison, though some new structures were built.
+                Post-Invasion: The school reopened, laying the foundation for future higher education in the region. Growth & Transformation (1947 onwards) 1947: Established as an agricultural school (College of Agriculture), teaching courses and diplomas
+                in agricultural fields. Evolution: Operated under various names and statuses, gradually expanding its academic offerings and infrastructure. University Status (2011): Formally established as Ambo University by a government decree, becoming
+                a fully-fledged public institution. Modern Ambo University Campuses: Expanded to include the main campus and branches in Hacalu Hundessa, Mamo Mezemer, and Waliso, with research sites at Tullu Korma and Bilow. Academics: Offers numerous
+                undergraduate, graduate (Master's), and PhD programs across nine colleges/institutes, focusing on practical learning, research, and technology transfer. Focus: Strong emphasis on serving the community through engagement, research (especially
+                in agriculture and health), and promoting STEM innovation.
+                <a href=" https://ambou.edu.et/about-ambo-university/?utm_source=chatgpt.com" id="more">see more..</a>
+
+            </p>
+            <h1>Ambo University Campus</h1>
+            <p>
+
+
+                Ambo University has four main campuses. The <b><i>Main Campus</i></b>, in Ambo town, serves as the central hub for administration and general academic programs, including Natural and Social Sciences, Business and Economics, Education,
+                Law, and Governance studies. The <b>Hachalu Hundessa Campus</b>, also in Ambo town, focuses on engineering and technology, hosting programs like Civil, Mechanical, Electrical, and Industrial Engineering, Computer Science, Architecture,
+                and Food Engineering. The <b>Mamo
+                Mezemir Campus (Guder Campus)</b>, located in Guder town, specializes in agriculture and natural resource programs, including Plant Science, Animal Science, Veterinary Science, Land Administration, and Environmental Science. The <b>Waliso
+                Campus</b>, in Waliso town, offers multi-disciplinary education with emphasis on regional development, including Business and Economics, Engineering, Governance and Law, Health Sciences, and Teacher Education.
+
+            </p>
+        </div>
+        <div class="first">
+            <div class="main">
+                <img src="../images/main.jpg" alt="" id="g">
+                <h3>Main Campus</h3>
+                <p>
+                    The <b>Main Campus</b> of Ambo University, located in Ambo town, serves as the university’s central hub for administration and general academic programs. It primarily hosts faculties such as <i>Natural and Social Sciences, Business and Economics, Education, Law, and Governance and Development Studies</i>,
+                    providing a broad range of courses for undergraduate and postgraduate students. This campus also houses essential student services, libraries, and administrative offices, making it the core center for academic and organizational activities
+                    at the university.
+                    <a href="https://ambou.edu.et/?utm_source=chatgpt.com" id="more">see more...</a>
+
+                </p>
+            </div>
+            <div class="hac">
+                <img src="../images/hac.jpg" alt="" id="g">
+                <h3>Hachalu Hundessa Campus</h3>
+                <p>
+                    The <b>Hachalu Hundessa Campus</b> of Ambo University, located in Ambo town, is dedicated to <b>engineering and technology programs</b>. It houses the <i>Institute of Technology</i> and offers courses in Civil, Mechanical, Electrical,
+                    and Industrial Engineering, Computer Science, Architecture, Food Engineering, Hydraulic and Water Resources Engineering, and Surveying and Geomatics. This campus focuses on practical and research-oriented education, providing modern
+                    laboratories, workshops, and facilities to support technical training and innovation.
+                    <a href="https://ambou.edu.et/hhc/?utm_source=chatgpt.com" id="more">see more</a>
+                </p>
+            </div>
+
+        </div>
+        <div class="second">
+            <div class="woliso">
+                <img src="../images/woliso.jpg" alt="" id="g">
+                <h3>Woliso Campus</h3>
+                <p>
+                    The <b>Woliso Campus</b> of Ambo University, located in Woliso town, primarily focuses on Business and Economics programs. It offers courses designed to support economic development, management, and administrative skills, preparing
+                    students for careers in business, finance, and related fields. The campus also provides facilities and resources that support both academic learning and practical training for students in these disciplines.
+                    <a href="https://ambou.edu.et/waliso-campus/?utm_source=chatgpt.com" id="more">see more...</a>
+                </p>
+            </div>
+            <div class="guder">
+                <img src="../images/guder.jpg" alt="" id="g">
+                <h3>Guder Campus</h3>
+                <p>
+                    The <b>Mamo Mezemir Campus,</b> also known as the <b>Guder Campus</b>, of Ambo University is located in Guder town. It focuses on **agriculture and natural resource-related programs**, offering courses in <b>Plant Science, Animal Science, Veterinary Science, Land Administration and Surveying, and Environmental Science</b>.
+                    This campus provides practical training, research facilities, and fieldwork opportunities to equip students with the skills needed for agricultural development and natural resource management.
+                    <a href="https://ambou.edu.et/mmc/?utm_source=chatgpt.com" id="more">see more...</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+    <!-- About department -->
+
+    <main class="container">
+
+        <section class="department">
+            <h2 id="About dept">About the Department</h2>
+            <p>
+                The Department of Computer Science at Ambo University Woliso Campus is one of the academic departments dedicated to teaching and research in computing and information technology. The department aims to produce skilled graduates who can contribute to national
+                development through technology.
+            </p>
+            <div>
+                <h3>History</h3>
+                <p>
+                    The Computer Science Department was established to meet the growing demand for professionals in computing fields. Since its establishment, the department has expanded its academic programs and facilities to support quality education.
+                </p>
+            </div>
+            <div>
+                <h3>Vision</h3>
+                <p>
+                    To become a leading Computer Science department in Ethiopia by providing excellent education, conducting impactful research, and producing competent graduates.
+                </p>
+            </div>
+
+            <div>
+                <h3>Mission</h3>
+                <ul>
+                    <li>Provide high-quality Computer Science education</li>
+                    <li>Develop students' analytical and problem-solving skills</li>
+                    <li>Encourage innovation, research, and teamwork</li>
+                    <li>Serve society through technological solutions</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3>Programs Offered</h3>
+                <ul>
+                    <li>Bachelor of Science in Computer Science</li>
+                    <li>Programming Fundamentals</li>
+                    <li>Data Structures and Algorithms</li>
+                    <li>Database Systems</li>
+                    <li>Web Programming</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="dept-block">
+            <div>
+                <h3>Department Management</h3>
+                <table>
+                    <tr>
+                        <th>Position</th>
+                        <th>Responsibility</th>
+                    </tr>
+                    <tr>
+                        <td>Department Head</td>
+                        <td>Overall leadership and coordination</td>
+                    </tr>
+                    <tr>
+                        <td>Academic Staff</td>
+                        <td>Teaching, research, and student advising</td>
+                    </tr>
+                </table>
+            </div>
+        </section>
+        <!-- Analysis -->
+
+        <div class="container">
+            <img src="images/nm.jpg" alt="Analysis Banner" style="width:30%; border-radius:10px; margin-bottom:5px;">
+            <h1>Question 2 Analysis<br>Static and Dynamic Web Components</h1>
+
+            <p>This analysis is based on the website <b>www.codeforge.com</b>. The goal is to identify and explain the static and dynamic components found on the website. Static components remain unchanged unless manually updated, while dynamic components
+                change automatically based on user input, scripts, or server-side operations.</p>
+
+            <h2>1. Static Components</h2>
+            <p>Static components are fixed parts of a webpage that do not update automatically. They remain the same for all users unless the developer changes the website code. Examples from CodeForge include:</p>
+            <ul>
+                <li><b>Website Logo:</b> The logo is displayed the same way on every page and does not change unless replaced by the developer.</li>
+                <li><b>Navigation Menu:</b> Links such as Home, Projects, and Categories stay constant and do not automatically update.</li>
+                <li><b>Footer Section:</b> The footer typically contains copyright information and is identical across pages.</li>
+            </ul>
+            <p><b>Example:</b> If the logo is stored as <i>logo.png</i>, it loads the same image on every visit without changing.</p>
+
+            <h2>2. Dynamic Components</h2>
+            <p>Dynamic components change automatically, often based on user actions or server responses. These include client-side scripts, server-side scripts, and interactive features.</p>
+
+            <h2>A. Client-Side Dynamic Components</h2>
+            <p>These are elements handled by the user's browser, often using JavaScript.</p>
+            <ul>
+                <li><b>Search Suggestions:</b> When typing in the search bar, suggestions appear instantly using JavaScript.</li>
+                <li><b>Drop-down Menus:</b> Navigation items expand when hovered or clicked.</li>
+                <li><b>Form Validation:</b> JavaScript checks if required fields are filled before submitting a form.</li>
+            </ul>
+            <p><b>Example:</b> A search box showing instant results without reloading the page is controlled by JavaScript.</p>
+
+            <h2>B. JavaScript Dynamic Components</h2>
+            <p>JavaScript adds interactivity to the webpage. Common uses include:</p>
+            <ul>
+                <li>Displaying pop-ups like login prompts.</li>
+                <li>Animating sections or images.</li>
+                <li>Updating content without reloading the page (AJAX).</li>
+            </ul>
+            <p><b>Example:</b> A button that changes color when clicked is powered by JavaScript.</p>
+
+            <h2>C. Java Applet (Legacy Technology)</h2>
+            <p>Java applets were used in older web systems to run interactive Java applications directly in the browser. Although outdated today, some technical sites previously relied on them.</p>
+            <p><b>Example:</b> Running a Java-based simulation inside a small window on the website.</p>
+
+            <h2>D. Server-Side Dynamic Components</h2>
+            <p>These components run on the server and generate updated content before sending it to the browser. They rely on backend technologies and databases.</p>
+            <ul>
+                <li><b>User Login System:</b> When a user logs in, personalized information loads from the database.</li>
+                <li><b>Project Listings:</b> CodeForge displays new or updated projects automatically from its database.</li>
+                <li><b>User Profiles:</b> Each user's dashboard is generated dynamically based on stored data.</li>
+            </ul>
+            <p><b>Example:</b> Each time a user searches for a project, the server retrieves matching results from a database.</p>
+
+            <h2>E. CGI (Common Gateway Interface)</h2>
+            <p>CGI programs handle data submitted from forms and return dynamic results. CGI is often used to process search forms or login attempts.</p>
+            <p><b>Example:</b> When a user submits a search query, CGI scripts process the input and return results.</p>
+
+            <h2>F. ASP (Active Server Pages)</h2>
+            <p>ASP is Microsoft's server-side scripting technology used for dynamic web pages. It helps manage backend data and generate HTML content based on user interaction.</p>
+            <p><b>Example:</b> A website built using ASP updates its pages automatically to show the latest news or project updates.</p>
+
+            <h2>Conclusion</h2>
+            <p>The CodeForge website contains both static and dynamic components. Static elements, such as the logo and navigation menu, remain constant. Dynamic elements, such as search functions, project listings, and user login pages, change based on
+                scripts, user interaction, or database updates. This mix of static and dynamic components makes the website functional, interactive, and user-friendly.</p>
+        </div>
+        <!-- about me -->
+        <section id="about">
+            <h2 id="About">About Me</h2>
+            <div class="firstC">
+                <div class="secondC">
+                    <div class="par">
+                        <p id="par">
+                            My name is <b color="green">Bikila Moroda</b>. I was born in Nono Benja Woreda, Jimma Zone, Oromia Region, to my father <b>Moroda Negasa </b> and my mother <b>Daditu Kenesa</b>. I have one brother and one sister. I completed
+                            my primary and secondary education at Benja Primary and Secondary Schools, where I built a strong academic foundation and developed a genuine interest in learning. After successfully completing my secondary education, I sat
+                            for the national university entrance examination and was admitted to Ambo University. I am currently a third-year Computer Science student at Woliso Campus. Throughout my studies, I have gained solid theoretical knowledge and
+                            practical skills in areas such as programming, problem-solving, and information technology. In particular, I have developed a strong interest in web development, where I enjoy designing and building responsive, user-friendly
+                            websites and web applications. My academic journey has strengthened my ability to think critically, work collaboratively, and adapt to new technologies. I am highly motivated to continue improving my skills in modern web technologies
+                            and to apply my knowledge to real-world challenges. I am especially interested in using web-based solutions to solve practical problems and contribute positively to my community and the broader society. Through continuous learning,
+                            hands-on practice, and dedication, I aim to grow both academically and professionally as a Computer Science student with a focus on web development. --- If you want, I can also **make a slightly shorter, punchy version** that’s
+                            perfect for a CV, scholarship, or online profile. Do you want me to do that?
+
+                        </p>
+                        <p><strong>Name:</strong> Bikila Moroda</p>
+                        <p><strong>Department:</strong> Computer Science</p>
+                        <p><strong>Year:</strong> Third-year</p>
+                        <p><strong>ID:</strong> UGR/72768/16</p>
+
+                        <p><strong>Interest:</strong> Web Development</p>
+                        <p class="italic">I am a third-year Computer Science student who is passionate about creating modern and useful websites.</p>
+                    </div>
+                    <div class="imag">
+                        <img src="../images/tech.jpg" alt="" id="ph">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- This is footer -->
+    <footer>
+        © 2025 Department of Computer Science – Ambo University Woliso Campus
+    </footer>
+
+</body>
+
+</html>
